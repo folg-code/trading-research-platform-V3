@@ -21,10 +21,16 @@ dev = [
 mt5 = [
     "MetaTrader5>=5.0.5200",
 ]
+rithmic = [
+    "async-rithmic>=1.6.0",
+]
 
 [project.optional-dependencies]
 mt5 = [
     "MetaTrader5>=5.0.5200",
+]
+rithmic = [
+    "async-rithmic>=1.6.0",
 ]
 
 [tool.ruff]
@@ -38,4 +44,5 @@ select = ["E", "F", "I", "B"]
 pythonpath = ["src"]
 markers = [
     "integration: tests that require a live MT5 terminal and credentials",
+    "rithmic_integration: tests that require a live Rithmic connection and credentials",
 ]
