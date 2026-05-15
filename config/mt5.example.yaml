@@ -1,0 +1,27 @@
+# Copy to config/mt5.yaml and fill in account credentials.
+# Password is read from the environment variable named in password_env.
+
+account:
+  login: 12345678
+  server: "YourBroker-Demo"
+  password_env: "MT5_PASSWORD"
+  # false = use an already logged-in MT5 terminal (recommended for local dev)
+  # true  = call mt5.login() from Python (requires MT5_PASSWORD)
+  use_login: false
+  # Optional path to terminal64.exe when auto-discovery fails:
+  # terminal_path: "C:/Program Files/MetaTrader 5/terminal64.exe"
+
+instruments:
+  - symbol: "EURUSD"
+    mt5_symbol: "EURUSD"
+    asset_class: "forex"
+    instrument_type: "spot"
+    timeframe: "1h"
+    start: "2024-01-01T00:00:00+00:00"
+    end: "2024-03-01T00:00:00+00:00"
+
+  - symbol: "XAUUSD"
+    mt5_symbol: "XAUUSD"
+    asset_class: "metal"
+    instrument_type: "cfd"
+    timeframe: "1h"
