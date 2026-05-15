@@ -8,7 +8,10 @@ from trading_framework.core.models.instrument import Instrument
 
 
 class HistoricalDataFeed(Protocol):
-    """Consumer-facing historical access over normalized internal candles."""
+    """Public interface for strategy, backtest, and research.
+
+    Implementations delegate to DataManager for orchestration.
+    """
 
     async def get_candles(
         self,

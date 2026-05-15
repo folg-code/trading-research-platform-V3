@@ -8,10 +8,6 @@ from trading_framework.data.contracts.market_data_provider import MarketDataProv
 from trading_framework.data.contracts.missing_range_calculator import (
     MissingRangeCalculator,
 )
-from trading_framework.data.contracts.provider_historical_feed import (
-    ProviderHistoricalFeed,
-)
-from trading_framework.data.contracts.provider_live_feed import ProviderLiveFeed
 from trading_framework.data.contracts.types import DateRange, RawProviderRecord
 
 __all__ = [
@@ -24,7 +20,5 @@ __all__ = [
     "LiveDataFeed",
     "MarketDataProvider",
     "MissingRangeCalculator",
-    "ProviderHistoricalFeed",
-    "ProviderLiveFeed",
     "RawProviderRecord",
 ]

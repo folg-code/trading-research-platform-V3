@@ -7,7 +7,10 @@ from trading_framework.core.models.instrument import Instrument
 
 
 class LiveDataFeed(Protocol):
-    """Consumer-facing live access over normalized internal candles."""
+    """Public interface for strategy, backtest, and research.
+
+    Implementations delegate to DataManager for orchestration.
+    """
 
     async def stream_candles(
         self,

@@ -1,14 +1,29 @@
+from collections.abc import AsyncIterator, Sequence
+from datetime import datetime
 from typing import Protocol
 
-from trading_framework.data.contracts.historical_data_feed import HistoricalDataFeed
-from trading_framework.data.contracts.live_data_feed import LiveDataFeed
+from trading_framework.core.enums.timeframe import Timeframe
+from trading_framework.core.models.candle import Candle
+from trading_framework.core.models.instrument import Instrument
 
 
 class DataManager(Protocol):
-    """Orchestrates cache, provider fetch, validation, normalization, and merge."""
+    """Orchestrates storage, missing ranges, provider fetch, validation, normalize."""
 
-    @property
-    def historical(self) -> HistoricalDataFeed: ...
+    async def get_historical_candles(
+        self,
+        instrument: Instrument,
+        timeframe: Timeframe,
+        start: datetime,
+        end: datetime,
+    ) -> Sequence[Candle]:
+        """Run the full historical retrieval pipeline for [start, end)."""
+        ...
 
-    @property
-    def live(self) -> LiveDataFeed: ...
+    async def stream_live_candles(
+        self,
+        instrument: Instrument,
+        timeframe: Timeframe,
+    ) -> AsyncIterator[Candle]:
+        """Run the live pipeline and yield normalized candles."""
+        ...
