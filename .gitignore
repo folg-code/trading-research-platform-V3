@@ -4,3 +4,6 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 userdata/
+config/mt5.yaml
+config/rithmic.yaml
+.env
